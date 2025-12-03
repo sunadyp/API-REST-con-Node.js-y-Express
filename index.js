@@ -22,8 +22,6 @@ const usuarios = [
 
 ]
 
-
-
 app.post("/usuarios", (req, res) => {
   console.log(req.body);
   const cuerpo = req.body;
@@ -78,6 +76,12 @@ app.delete("/usuarios/:id", (req, res) => {
     usuario_eliminado: usuarios[usuarioIndex],
     usuarios_actualizados: usuarios,
   });
+});
+
+// Middleware de manejo de errores
+app.use((err, req, res, next) => {
+  console.error(err.stack); // Muestra el error en la consola del servidor
+  res.status(500).send('Algo salió mal en el servidor!');
 });
 
 app.listen(port, () => {
